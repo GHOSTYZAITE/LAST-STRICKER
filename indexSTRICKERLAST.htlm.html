@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STRICKER EURECKA - Souveraineté Alimentaire Gabon</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    .hero-bg { background-image: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('https://images.unsplash.com/photo-1592982537447-6f2a6a0c7c9f'); background-size: cover; background-position: center; }
+    .product-card { transition: all 0.4s ease; }
+    .product-card:hover { transform: translateY(-15px) scale(1.03); box-shadow: 0 30px 40px -10px rgba(0,0,0,0.25); }
+    .star { cursor: pointer; transition: all 0.2s; }
+    .star:hover { transform: scale(1.3); color: #fbbf24; }
+  </style>
+</head>
+<body class="bg-gray-50 font-sans">
+
+  <!-- HEADER -->
+  <header class="bg-green-800 text-white sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <i class="fa-solid fa-seedling text-4xl"></i>
+        <div>
+          <h1 class="text-3xl font-bold">STRICKER EURECKA</h1>
+          <p class="text-xs text-green-200">Souveraineté Alimentaire • Gabon</p>
+        </div>
+      </div>
+      <nav class="hidden md:flex gap-8 text-lg">
+        <a href="#catalogue" class="hover:text-green-300">Catalogue</a>
+        <a href="#avis" class="hover:text-green-300">Avis Clients</a>
+      </nav>
+      <button onclick="toggleCart()" class="relative text-2xl">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-xs px-2 py-0.5 rounded-full">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero-bg text-white py-32 text-center">
+    <h2 class="text-5xl md:text-6xl font-bold mb-6">Du champ gabonais à votre table</h2>
+    <p class="text-xl max-w-2xl mx-auto">Produits frais et transformés • 100% locaux • Qualité premium</p>
+  </section>
+
+  <!-- PROMOTIONS -->
+  <section class="py-8 bg-yellow-100 text-center">
+    <p class="text-2xl font-bold">🎉 Code promo : <span class="text-red-600">BIENVENUE25</span> → -25% sur votre première commande</p>
+  </section>
+
+  <!-- CATALOGUE DYNAMIQUE -->
+  <section id="catalogue" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-center mb-6 text-green-800">Notre Catalogue Alimentaire</h2>
+      
+      <!-- Barre de recherche -->
+      <div class="max-w-md mx-auto mb-10">
+        <input id="search-input" type="text" placeholder="Rechercher un produit (ex: manioc, banane...)" 
+               class="w-full p-4 border border-gray-300 rounded-3xl focus:outline-none focus:border-green-600" onkeyup="searchProducts()">
+      </div>
+
+      <div class="flex justify-center gap-4 mb-12">
+        <button onclick="filterCategory('all')" class="filter-btn active px-6 py-3 rounded-full bg-green-700 text-white">Tous</button>
+        <button onclick="filterCategory('frais')" class="filter-btn px-6 py-3 rounded-full border">Produits Frais</button>
+        <button onclick="filterCategory('transforme')" class="filter-btn px-6 py-3 rounded-full border">Transformés</button>
+      </div>
+
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8"></div>
+    </div>
+  </section>
+
+  <!-- AVIS CLIENTS -->
+  <section id="avis" class="py-20 bg-green-50">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-center mb-12 text-green-800">Ce que disent nos clients</h2>
+      <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-green-900 text-white py-16">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-3 gap-10">
+        <div>
+          <h3 class="text-2xl font-bold mb-4">STRICKER EURECKA</h3>
+          <p class="text-green-200">Pour une souveraineté alimentaire gabonaise durable.</p>
+        </div>
+        <div>
+          <h4 class="font-bold mb-4">Contactez-nous</h4>
+          <p class="flex items-center gap-3 mb-3"><i class="fa-solid fa-phone"></i> +241 74 49 29 85</p>
+          <p class="flex items-center gap-3 mb-3"><i class="fa-solid fa-phone"></i> +241 65 67 18 12</p>
+          <p class="flex items-center gap-3"><i class="fa-solid fa-envelope"></i> leyendanny32@gmail.com</p>
+        </div>
+        <div>
+          <h4 class="font-bold mb-4">Livraison</h4>
+          <p class="text-green-200">Libreville et environs • 24-48h</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let products = [
+      {id:1, name:"Banane Plantain", category:"frais", price:2500, unit:"régime ≈10kg", img:"https://images.unsplash.com/photo-1543218024-57a70143c369", desc:"Banane plantain mûre à point. Idéale pour beignets, grillade, foutou ou aloco. Texture ferme et goût authentique.", ratings: [5,4,5]},
+      {id:2, name:"Manioc Frais", category:"frais", price:1800, unit:"sac 10kg", img:"https://images.unsplash.com/photo-1607305387299-a3d9611cd469", desc:"Racines de manioc fraîchement récoltées. Parfait pour préparer du chikwangue, foutou libérien ou bouilli avec sauce.", ratings: [5,5]},
+      {id:3, name:"Maïs en Épi", category:"frais", price:1200, unit:"douzaine", img:"https://images.unsplash.com/photo-1604177282415-5b6e8b6f5f2e", desc:"Maïs local doux et juteux. Excellent grillé au feu de bois ou en sauce arachide.", ratings: [4]},
+      {id:4, name:"Igname Blanche", category:"frais", price:3200, unit:"sac 8kg", img:"https://images.unsplash.com/photo-1596649299486-6c8a8a6f5f2e", desc:"Igname de haute qualité, chair ferme et savoureuse. Idéale pour fufu ou bouillie.", ratings: [5,5,4]},
+      {id:5, name:"Taro (Macabo)", category:"frais", price:2800, unit:"sac 10kg", img:"https://images.unsplash.com/photo-1585501928334-0b7f0f1e0b0f", desc:"Taro frais et tendre. Excellent en sauce verte ou en potage.", ratings: []},
+      {id:6, name:"Gombo Frais", category:"frais", price:1500, unit:"kg", img:"https://images.unsplash.com/photo-1627308595229-5e8a4c8e3b3a", desc:"Gombo vert tendre et charnu. Parfait pour sauces gluantes traditionnelles.", ratings: [5]},
+      {id:7, name:"Farine de Manioc", category:"transforme", price:3500, unit:"paquet 5kg", img:"https://images.unsplash.com/photo-1627308595229-5e8a4c8e3b3a", desc:"Farine de manioc pure et fine. Idéale pour la préparation du chikwangue et autres plats traditionnels.", ratings: [5,4]},
+      {id:8, name:"Chips de Plantain", category:"transforme", price:1200, unit:"paquet 250g", img:"https://images.unsplash.com/photo-1627308595229-5e8a4c8e3b3a", desc:"Chips de banane plantain croustillantes, légèrement salées. Snack sain et local.", ratings: [5]},
+      {id:9, name:"Huile de Palme Rouge", category:"transforme", price:4500, unit:"bidon 5L", img:"https://images.unsplash.com/photo-1627308595229-5e8a4c8e3b3a", desc:"Huile de palme rouge traditionnelle, extraite localement. Riche en vitamines et goût authentique.", ratings: [5,5]},
+      {id:10, name:"Riz Local", category:"transforme", price:3800, unit:"sac 5kg", img:"https://images.unsplash.com/photo-1586201375765-1e4f0f8f5f2e", desc:"Riz cultivé et décortiqué au Gabon. Goût naturel et texture parfaite.", ratings: [4,5]}
+    ];
+
+    let cart = [];
+
+    function getAverageRating(product) {
+      if (!product.ratings || product.ratings.length === 0) return 0;
+      return (product.ratings.reduce((a,b) => a + b, 0) / product.ratings.length).toFixed(1);
+    }
+
+    function renderStars(product) {
+      let html = '';
+      const avg = parseFloat(getAverageRating(product));
+      for (let i = 1; i <= 5; i++) {
+        html += `<i onclick="rateProduct(${product.id}, ${i})" class="fa-solid fa-star text-2xl ${i <= avg ? 'text-yellow-400' : 'text-gray-300'} star"></i>`;
+      }
+      return html + ` <span class="text-sm ml-2">(${getAverageRating(product)})</span>`;
+    }
+
+    function rateProduct(id, rating) {
+      const product = products.find(p => p.id === id);
+      product.ratings.push(rating);
+      alert(`✅ Merci ! Vous avez noté ${product.name} : ${rating} étoiles`);
+      renderProducts(products);
+    }
+
+    function renderProducts(filtered) {
+      const container = document.getElementById('products-grid');
+      container.innerHTML = '';
+      filtered.forEach(p => {
+        const card = `
+          <div class="product-card bg-white rounded-3xl overflow-hidden shadow-xl border border-gray-100">
+            <img src="${p.img}" class="w-full h-52 object-cover">
+            <div class="p-6">
+              <h3 class="font-bold text-xl">${p.name}</h3>
+              <p class="text-green-600 font-semibold text-lg">${p.price.toLocaleString('fr-GA')} FCFA / ${p.unit}</p>
+              <p class="text-sm text-gray-600 mt-3 leading-relaxed">${p.desc}</p>
+              <div class="flex items-center gap-2 mt-5">${renderStars(p)}</div>
+              <button onclick="addToCart(${p.id})" class="mt-6 w-full bg-green-700 hover:bg-green-800 text-white py-4 rounded-2xl font-bold">Ajouter au panier</button>
+            </div>
+          </div>`;
+        container.innerHTML += card;
+      });
+    }
+
+    function searchProducts() {
+      const term = document.getElementById('search-input').value.toLowerCase();
+      const filtered = products.filter(p => 
+        p.name.toLowerCase().includes(term) || 
+        p.desc.toLowerCase().includes(term)
+      );
+      renderProducts(filtered);
+    }
+
+    function filterCategory(cat) {
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active','bg-green-700','text-white'));
+      event.currentTarget.classList.add('active','bg-green-700','text-white');
+      
+      if (cat === 'all') renderProducts(products);
+      else renderProducts(products.filter(p => p.category === cat));
+    }
+
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      cart.push(product);
+      document.getElementById('cart-count').textContent = cart.length;
+      alert(`✅ ${product.name} a été ajouté à votre panier !`);
+    }
+
+    // Initialisation
+    window.onload = () => {
+      renderProducts(products);
+    };
+  </script>
+</body>
+</html>
